@@ -143,6 +143,236 @@
       0 14px 36px rgba(0, 0, 0, .85);
   }
 
+  /* ---- Headroom Modern Theme ---- */
+  body.theme-headroom {
+    background: #090a0f;
+    color: #e2e8f0;
+  }
+  body.theme-headroom .wood-frame {
+    background: #131722;
+    border: 2px solid #2a3447;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.7);
+    padding: 16px 20px 6px 6px;
+  }
+  body.theme-headroom .chess-banner {
+    background: linear-gradient(180deg, #1e2536 0%, #0f131c 100%);
+    border: 2px solid #3b82f6;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+  }
+  body.theme-headroom .chess-banner h1 {
+    background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-stroke: 1px #1e3a8a;
+  }
+  body.theme-headroom .board {
+    border: 2px solid #2a3447;
+    box-shadow: none;
+  }
+  body.theme-headroom .sq.light { background: #1e2536; }
+  body.theme-headroom .sq.dark  { background: #0f131c; }
+  body.theme-headroom .sq.last-move { box-shadow: inset 0 0 0 3px rgba(59, 130, 246, .85); }
+  body.theme-headroom .sq.selected {
+    box-shadow: inset 0 0 0 3px #3b82f6;
+    background-image: radial-gradient(circle, rgba(59, 130, 246, .3), transparent 72%);
+  }
+  body.theme-headroom .ranks div, body.theme-headroom .files div {
+    color: #94a3b8;
+    text-shadow: none;
+    font-size: 12px;
+  }
+  body.theme-headroom .plank-btn {
+    background: #1a2234;
+    border: 2px solid #334155;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.5);
+  }
+  body.theme-headroom .plank-pill {
+    background: #2563eb;
+    border: 1px solid #60a5fa;
+    color: #fff;
+    text-shadow: none;
+    box-shadow: none;
+  }
+  body.theme-headroom .pill-menu    { background: #3b82f6; }
+  body.theme-headroom .pill-options { background: #6366f1; }
+  body.theme-headroom .pill-restart { background: #ef4444; }
+  body.theme-headroom .timer-plaque {
+    background: #1a2234;
+    border: 2px solid #334155;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.5);
+  }
+  body.theme-headroom .timer-label {
+    color: #60a5fa;
+    text-shadow: none;
+  }
+  body.theme-headroom .timer-screen {
+    background: #0d1117;
+    border: 1px solid #30363d;
+    color: #58a6ff;
+  }
+  body.theme-headroom .modal-card {
+    background: #161b22;
+    border: 2px solid #30363d;
+    box-shadow: 0 24px 48px rgba(0,0,0,.8);
+    color: #c9d1d9;
+  }
+  body.theme-headroom .modal-title {
+    color: #58a6ff;
+    text-shadow: none;
+  }
+  body.theme-headroom .modal-close {
+    background: #21262d;
+    border: 1px solid #30363d;
+    color: #c9d1d9;
+  }
+  body.theme-headroom .modal-btn {
+    background: #21262d;
+    border: 1px solid #30363d;
+    color: #c9d1d9;
+  }
+  body.theme-headroom .modal-btn.primary {
+    background: #238636;
+    border-color: #2ea043;
+    color: #fff;
+  }
+  body.theme-headroom .opt-group {
+    background: #0d1117;
+    border: 1px solid #30363d;
+  }
+  body.theme-headroom .opt-label {
+    color: #58a6ff;
+  }
+  body.theme-headroom .seg-btn {
+    background: #21262d;
+    border: 1px solid #30363d;
+    color: #c9d1d9;
+  }
+  body.theme-headroom .seg-btn.active {
+    background: #1f6feb;
+    border-color: #388bfd;
+    color: #fff;
+  }
+
+  /* ---- Neon Cyber UI Theme ---- */
+  body.theme-neon {
+    background: #050508;
+    color: #00ffff;
+  }
+  body.theme-neon .wood-frame {
+    background: linear-gradient(135deg, #0a0314 0%, #150826 100%);
+    border: 2px solid #ff00ff;
+    border-radius: 16px;
+    box-shadow: 0 0 25px rgba(255, 0, 255, 0.4), inset 0 0 15px rgba(0, 255, 255, 0.2);
+    padding: 16px 20px 6px 6px;
+  }
+  body.theme-neon .chess-banner {
+    background: linear-gradient(180deg, #ff00ff 0%, #7b007b 100%);
+    border: 2px solid #00ffff;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+  }
+  body.theme-neon .chess-banner h1 {
+    background: linear-gradient(180deg, #ffff00 0%, #00ffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-stroke: 1px #ff00ff;
+    filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.8));
+  }
+  body.theme-neon .board {
+    border: 2px solid #00ffff;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+  }
+  body.theme-neon .sq.light { background: #261b3b; }
+  body.theme-neon .sq.dark  { background: #12091f; }
+  body.theme-neon .sq.last-move { box-shadow: inset 0 0 0 3px #00ffff; }
+  body.theme-neon .sq.selected {
+    box-shadow: inset 0 0 0 3px #ff00ff;
+    background-image: radial-gradient(circle, rgba(255, 0, 255, .35), transparent 72%);
+  }
+  body.theme-neon .ranks div, body.theme-neon .files div {
+    color: #00ffff;
+    text-shadow: 0 0 4px rgba(0, 255, 255, 0.6);
+  }
+  body.theme-neon .plank-btn {
+    background: #150826;
+    border: 2px solid #ff00ff;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+  }
+  body.theme-neon .plank-pill {
+    background: linear-gradient(180deg, #ff007f 0%, #7b003f 100%);
+    border: 1px solid #ff00ff;
+    color: #fff;
+    text-shadow: 0 0 6px rgba(255, 0, 127, 0.8);
+    box-shadow: none;
+  }
+  body.theme-neon .pill-menu    { background: linear-gradient(180deg, #ff007f 0%, #900045 100%); }
+  body.theme-neon .pill-options { background: linear-gradient(180deg, #7b00ff 0%, #3f0090 100%); }
+  body.theme-neon .pill-restart { background: linear-gradient(180deg, #ff2a00 0%, #801500 100%); }
+  body.theme-neon .timer-plaque {
+    background: #150826;
+    border: 2px solid #00ffff;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+  }
+  body.theme-neon .timer-label {
+    color: #ff00ff;
+    text-shadow: 0 0 5px rgba(255, 0, 255, 0.6);
+  }
+  body.theme-neon .timer-screen {
+    background: #090312;
+    border: 1px solid #00ffff;
+    color: #00ffff;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.8);
+  }
+  body.theme-neon .modal-card {
+    background: #10061d;
+    border: 2px solid #ff00ff;
+    box-shadow: 0 0 30px rgba(255, 0, 255, 0.5);
+    color: #00ffff;
+  }
+  body.theme-neon .modal-title {
+    color: #00ffff;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.8);
+  }
+  body.theme-neon .modal-close {
+    background: #1f0b38;
+    border: 1px solid #ff00ff;
+    color: #ff00ff;
+  }
+  body.theme-neon .modal-btn {
+    background: #1f0b38;
+    border: 1px solid #00ffff;
+    color: #00ffff;
+  }
+  body.theme-neon .modal-btn.primary {
+    background: linear-gradient(180deg, #00ffff 0%, #008888 100%);
+    border-color: #00ffff;
+    color: #050508;
+    text-shadow: none;
+    font-weight: 900;
+  }
+  body.theme-neon .opt-group {
+    background: #090312;
+    border: 1px solid #00ffff;
+  }
+  body.theme-neon .opt-label {
+    color: #ff00ff;
+  }
+  body.theme-neon .seg-btn {
+    background: #1f0b38;
+    border: 1px solid #00ffff;
+    color: #00ffff;
+  }
+  body.theme-neon .seg-btn.active {
+    background: #ff00ff;
+    border-color: #00ffff;
+    color: #fff;
+    text-shadow: 0 0 6px rgba(255, 0, 255, 0.8);
+  }
+
   .board-outer {
     display: flex;
     align-items: stretch;
@@ -661,6 +891,14 @@
     </div>
     <div class="modal-body">
       <div class="opt-group">
+        <div class="opt-label">Theme / UI Style</div>
+        <div class="seg-row" id="theme-presets">
+          <button class="seg-btn active" data-theme="wood" type="button">Classic Wood</button>
+          <button class="seg-btn" data-theme="headroom" type="button">Headroom AI</button>
+          <button class="seg-btn" data-theme="neon" type="button">Neon Cyber</button>
+        </div>
+      </div>
+      <div class="opt-group">
         <div class="opt-label">Time Control</div>
         <div class="seg-row" id="time-presets">
           <button class="seg-btn" data-sec="180" type="button">3m</button>
@@ -735,7 +973,37 @@
     </svg>`;
   }
 
-  // ---- Board state ----
+  // ---- Theme management ----
+  const savedTheme = localStorage.getItem('chess_theme') || 'wood';
+  if (savedTheme === 'headroom') {
+    document.body.classList.add('theme-headroom');
+    document.querySelectorAll('#theme-presets .seg-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.theme === 'headroom');
+    });
+  } else if (savedTheme === 'neon') {
+    document.body.classList.add('theme-neon');
+    document.querySelectorAll('#theme-presets .seg-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.theme === 'neon');
+    });
+  }
+
+  document.querySelectorAll('#theme-presets .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#theme-presets .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const t = btn.dataset.theme;
+      document.body.classList.remove('theme-headroom', 'theme-neon');
+      if (t === 'headroom') {
+        document.body.classList.add('theme-headroom');
+        localStorage.setItem('chess_theme', 'headroom');
+      } else if (t === 'neon') {
+        document.body.classList.add('theme-neon');
+        localStorage.setItem('chess_theme', 'neon');
+      } else {
+        localStorage.setItem('chess_theme', 'wood');
+      }
+    });
+  });
   const FILES = 'abcdefgh';
   const START = [
     'rnbqkbnr','pppppppp','........','........','........','........','PPPPPPPP','RNBQKBNR'
@@ -1457,7 +1725,15 @@
     const code = Math.random().toString(36).slice(2, 7).toUpperCase();
     document.getElementById('net-code').value = code;
     netStatus('Starting…');
-    peer = new Peer('chessgame-' + code.toLowerCase());
+    peer = new Peer('chessgame-' + code.toLowerCase(), {
+      config: {
+        iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'stun:stun1.l.google.com:19302' },
+          { urls: 'stun:stun2.l.google.com:19302' }
+        ]
+      }
+    });
     peer.on('open', () => {
       netStatus('Room ' + code + ' — send this code, or share ' + location.origin + location.pathname + '?room=' + code);
       if (vsOnline && vsAI === false) { state = initialState(); render(); }
@@ -1481,7 +1757,15 @@
     netClose();
     netRole = 'guest'; userColor = 'b';
     netStatus('Joining ' + code + '…');
-    peer = new Peer();
+    peer = new Peer({
+      config: {
+        iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'stun:stun1.l.google.com:19302' },
+          { urls: 'stun:stun2.l.google.com:19302' }
+        ]
+      }
+    });
     peer.on('open', () => {
       conn = peer.connect('chessgame-' + code.toLowerCase(), { reliable: true });
       conn.on('open', () => { netStatus('Connected — you are Black.'); startClockIfNeeded(); });
