@@ -625,6 +625,7 @@
         <div class="seg-row">
           <button class="seg-btn active" id="mode-local" type="button">2 Players</button>
           <button class="seg-btn" id="mode-ai" type="button">Vs Computer</button>
+          <button class="seg-btn" id="mode-online" type="button">Online</button>
         </div>
       </div>
       <div class="opt-group" id="ai-side-group" style="display:none;">
@@ -633,6 +634,16 @@
           <button class="seg-btn active" id="side-white" type="button">White (First)</button>
           <button class="seg-btn" id="side-black" type="button">Black</button>
         </div>
+      </div>
+      <div class="opt-group" id="online-group" style="display:none;">
+        <div class="opt-label">Play Online (you are White if you host)</div>
+        <button class="modal-btn" id="net-host" type="button">Host Game</button>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <input type="text" id="net-code" placeholder="CODE" maxlength="8" spellcheck="false"
+                 style="flex:1; padding:6px 8px; border-radius:8px; border:2px solid #261003; background:#4e2508; color:#fff; font-weight:800; font-size:14px; letter-spacing:2px; text-transform:uppercase;">
+          <button class="modal-btn" id="net-join" type="button" style="width:auto; padding:8px 14px;">Join</button>
+        </div>
+        <div id="net-status" style="font-size:12px; font-weight:700; color:#ffd63b; min-height:16px; word-break:break-all;"></div>
       </div>
       <button class="modal-btn" id="undo-btn" type="button">Undo Last Move</button>
       <button class="modal-btn primary" id="menu-new-game" type="button">New Game</button>
@@ -679,6 +690,7 @@
   </div>
 </div>
 
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 (() => {
   function isWhite(p){ return p && p === p.toUpperCase() && p !== ' ' && 'PBNRQK'.includes(p); }
@@ -1288,7 +1300,7 @@
       }
     }
 
-    undoBtn.disabled = !state.history || !state.history.length || aiThinking;
+    undoBtn.disabled = !state.history || !state.history.length || aiThinking || vsOnline;
     renderCaptured();
     renderClocks();
     updateStatus();
@@ -1296,6 +1308,7 @@
 
   function onSquareClick(e){
     if (state.over || aiThinking) return;
+    if (vsOnline && (!conn || !conn.open || state.turn !== userColor)) return;
     const r = +e.currentTarget.dataset.r;
     const c = +e.currentTarget.dataset.c;
     const mv = legalForSelected.find(m => m.toR===r && m.toC===c);
@@ -1346,16 +1359,19 @@
     if (state.over) stopClock();
     playTone(state.inCheck ? 'check' : mv.capture ? 'capture' : 'move');
     render();
+    netSend();
     maybeAI();
   }
 
   function resetGame(){
+    if (vsOnline && netRole === 'guest') return;
     stopClock();
     clockStarted = false;
     clocks = { w: timeControlSec, b: timeControlSec };
     state = initialState();
     selected = null; legalForSelected = []; aiThinking = false;
     render();
+    netSend();
     if (vsAI && userColor === 'b' && state.turn === 'w') {
       maybeAI();
     }
@@ -1395,6 +1411,89 @@
     }, 250);
   }
 
+  // ---- Online multiplayer (PeerJS, no server needed) ----
+  let peer = null, conn = null, netRole = null, vsOnline = false;
+
+  function netStatus(msg){
+    const el = document.getElementById('net-status');
+    if (el) el.textContent = msg;
+  }
+
+  function netSnapshot(){
+    return {
+      board: state.board.map(r => r.slice()), turn: state.turn,
+      castling: {...state.castling}, ep: state.ep ? {...state.ep} : null,
+      halfmove: state.halfmove, fullmove: state.fullmove, lastMove: state.lastMove,
+      captured: { w: state.captured.w.slice(), b: state.captured.b.slice() },
+      over: !!state.over, winner: state.winner, reason: state.reason, inCheck: !!state.inCheck,
+      clocks: { w: clocks.w, b: clocks.b }, timeControlSec
+    };
+  }
+
+  function netSend(){
+    if (conn && conn.open) conn.send({ type: 'state', state: netSnapshot() });
+  }
+
+  function netApply(s){
+    state = Object.assign(initialState(), s, { history: [] });
+    state.board = s.board.map(r => r.slice());
+    clocks = { w: s.clocks.w, b: s.clocks.b };
+    timeControlSec = s.timeControlSec;
+    selected = null; legalForSelected = [];
+    startClockIfNeeded();
+    if (state.over) stopClock();
+    netStatus(netRole === 'host' ? 'Connected — you are White.' : 'Connected — you are Black.');
+    render();
+  }
+
+  function netClose(){
+    if (conn){ try { conn.close(); } catch(_){} conn = null; }
+    if (peer){ try { peer.destroy(); } catch(_){} peer = null; }
+  }
+
+  function netHost(){
+    netClose();
+    netRole = 'host'; userColor = 'w';
+    const code = Math.random().toString(36).slice(2, 7).toUpperCase();
+    document.getElementById('net-code').value = code;
+    netStatus('Starting…');
+    peer = new Peer('chessgame-' + code.toLowerCase());
+    peer.on('open', () => {
+      netStatus('Room ' + code + ' — send this code, or share ' + location.origin + location.pathname + '?room=' + code);
+      if (vsOnline && vsAI === false) { state = initialState(); render(); }
+    });
+    peer.on('connection', c => {
+      if (conn){ try { c.close(); } catch(_){} return; }
+      conn = c;
+      conn.on('open', () => { netStatus('Opponent connected — you are White.'); netSend(); startClockIfNeeded(); });
+      conn.on('data', d => { if (d && d.type === 'state') netApply(d.state); });
+      conn.on('close', () => { conn = null; netStatus('Opponent left.'); });
+    });
+    peer.on('error', e => {
+      if (e.type === 'unavailable-id'){ netStatus('Code busy, retrying…'); setTimeout(netHost, 300); }
+      else netStatus('Connection error: ' + e.type);
+    });
+  }
+
+  function netJoin(code){
+    code = (code || '').trim().toUpperCase();
+    if (!code){ netStatus('Enter a room code.'); return; }
+    netClose();
+    netRole = 'guest'; userColor = 'b';
+    netStatus('Joining ' + code + '…');
+    peer = new Peer();
+    peer.on('open', () => {
+      conn = peer.connect('chessgame-' + code.toLowerCase(), { reliable: true });
+      conn.on('open', () => { netStatus('Connected — you are Black.'); startClockIfNeeded(); });
+      conn.on('data', d => { if (d && d.type === 'state') netApply(d.state); });
+      conn.on('close', () => { conn = null; netStatus('Opponent left.'); });
+    });
+    peer.on('error', e => netStatus(e.type === 'peer-unavailable' ? 'Room not found.' : 'Connection error: ' + e.type));
+  }
+
+  document.getElementById('net-host').addEventListener('click', netHost);
+  document.getElementById('net-join').addEventListener('click', () => netJoin(document.getElementById('net-code').value));
+
   // ---- Modals & Controls ----
   function openModal(id){ document.getElementById(id).classList.add('open'); }
   function closeModal(id){ document.getElementById(id).classList.remove('open'); }
@@ -1418,23 +1517,25 @@
 
   const modeLocalBtn = document.getElementById('mode-local');
   const modeAiBtn = document.getElementById('mode-ai');
+  const modeOnlineBtn = document.getElementById('mode-online');
   const aiSideGroup = document.getElementById('ai-side-group');
   const sideWhiteBtn = document.getElementById('side-white');
   const sideBlackBtn = document.getElementById('side-black');
 
-  function setMode(ai){
-    vsAI = ai;
-    modeLocalBtn.classList.toggle('active', !ai);
-    modeAiBtn.classList.toggle('active', ai);
-    if (ai) {
-      aiSideGroup.removeAttribute('style');
-    } else {
-      aiSideGroup.style.display = 'none';
-    }
+  function setMode(mode){
+    vsAI = mode === 'ai';
+    vsOnline = mode === 'online';
+    modeLocalBtn.classList.toggle('active', mode === 'local');
+    modeAiBtn.classList.toggle('active', mode === 'ai');
+    modeOnlineBtn.classList.toggle('active', mode === 'online');
+    aiSideGroup.style.display = vsAI ? '' : 'none';
+    document.getElementById('online-group').style.display = vsOnline ? '' : 'none';
+    if (!vsOnline){ netClose(); netRole = null; userColor = 'w'; }
     resetGame();
   }
-  modeLocalBtn.addEventListener('click', () => setMode(false));
-  modeAiBtn.addEventListener('click', () => setMode(true));
+  modeLocalBtn.addEventListener('click', () => setMode('local'));
+  modeAiBtn.addEventListener('click', () => setMode('ai'));
+  modeOnlineBtn.addEventListener('click', () => setMode('online'));
 
   function setSide(col){
     userColor = col;
@@ -1446,6 +1547,7 @@
   sideBlackBtn.addEventListener('click', () => setSide('b'));
 
   undoBtn.addEventListener('click', () => {
+    if (vsOnline) return;
     if (!state.history || !state.history.length || aiThinking) return;
     undoMove(state);
     selected = null; legalForSelected = [];
@@ -1483,6 +1585,14 @@
 
   state = initialState();
   render();
+
+  const roomCode = new URLSearchParams(location.search).get('room');
+  if (roomCode && window.Peer){
+    openModal('menu-modal');
+    setMode('online');
+    document.getElementById('net-code').value = roomCode.toUpperCase();
+    netJoin(roomCode);
+  }
 
   const s0 = initialState();
   if (legalMoves(s0).length !== 20) console.warn('expected 20 opening moves, got', legalMoves(s0).length);
