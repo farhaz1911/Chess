@@ -865,6 +865,14 @@
           <button class="seg-btn" id="side-black" type="button">Black</button>
         </div>
       </div>
+      <div class="opt-group" id="ai-diff-group" style="display:none;">
+        <div class="opt-label">Computer Difficulty</div>
+        <div class="seg-row">
+          <button class="seg-btn" id="diff-easy" type="button">Easy</button>
+          <button class="seg-btn active" id="diff-normal" type="button">Normal</button>
+          <button class="seg-btn" id="diff-hard" type="button">Hard</button>
+        </div>
+      </div>
       <div class="opt-group" id="online-group" style="display:none;">
         <div class="opt-label">Play Online (you are White if you host)</div>
         <button class="modal-btn" id="net-host" type="button">Host Game</button>
@@ -1428,7 +1436,7 @@
     const aiSide = st.turn;
     let best = null;
     let bestScore = -Infinity;
-    const depth = 5; // Deep 5-ply Stockfish-style alpha-beta search
+    const depth = aiDifficulty;
 
     for (const mv of legal){
       const nextSt = cloneState(st);
@@ -1474,6 +1482,7 @@
   let selected = null;
   let legalForSelected = [];
   let vsAI = false;
+  let aiDifficulty = 5; // search depth: easy=2, normal=5, hard=7
   let aiThinking = false;
   let showHints = true;
   let soundOn = true;
@@ -1805,6 +1814,10 @@
   const aiSideGroup = document.getElementById('ai-side-group');
   const sideWhiteBtn = document.getElementById('side-white');
   const sideBlackBtn = document.getElementById('side-black');
+  const aiDiffGroup = document.getElementById('ai-diff-group');
+  const diffEasyBtn = document.getElementById('diff-easy');
+  const diffNormalBtn = document.getElementById('diff-normal');
+  const diffHardBtn = document.getElementById('diff-hard');
 
   function setMode(mode){
     vsAI = mode === 'ai';
@@ -1813,6 +1826,7 @@
     modeAiBtn.classList.toggle('active', mode === 'ai');
     modeOnlineBtn.classList.toggle('active', mode === 'online');
     aiSideGroup.style.display = vsAI ? '' : 'none';
+    aiDiffGroup.style.display = vsAI ? '' : 'none';
     document.getElementById('online-group').style.display = vsOnline ? '' : 'none';
     if (!vsOnline){ netClose(); netRole = null; userColor = 'w'; }
     resetGame();
@@ -1829,6 +1843,17 @@
   }
   sideWhiteBtn.addEventListener('click', () => setSide('w'));
   sideBlackBtn.addEventListener('click', () => setSide('b'));
+
+  function setDifficulty(d){
+    aiDifficulty = d;
+    diffEasyBtn.classList.toggle('active', d === 2);
+    diffNormalBtn.classList.toggle('active', d === 5);
+    diffHardBtn.classList.toggle('active', d === 7);
+    resetGame();
+  }
+  diffEasyBtn.addEventListener('click', () => setDifficulty(2));
+  diffNormalBtn.addEventListener('click', () => setDifficulty(5));
+  diffHardBtn.addEventListener('click', () => setDifficulty(7));
 
   undoBtn.addEventListener('click', () => {
     if (vsOnline) return;
